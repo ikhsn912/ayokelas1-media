@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiz Kesiapan Masuk SD · Ayo Kelas 1</title>
+<meta name="description" content="Cek kesiapan si kecil masuk SD. 10 pertanyaan, 2 menit, gratis. Panduan di rumah, bukan tes masuk SD.">
+<meta property="og:title" content="Quiz Kesiapan Masuk SD · Ayo Kelas 1">
+<meta property="og:description" content="10 pertanyaan, 2 menit, gratis. Panduan di rumah, bukan tes masuk SD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#A88CF2;--mus:#FBB92E;--cor:#F47F5A;--blu:#5E9BE0;--grn:#7CC08F;--pnk:#F29BC4;--ink:#24163F;--bg:#A88CF2}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .5s}
+.d{position:fixed;border-radius:50%;pointer-events:none;background:linear-gradient(150deg,color-mix(in srgb,var(--bg),#000 2%),color-mix(in srgb,var(--bg),#000 9%));transition:background .5s}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:28px 20px 40px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;color:#fff;font:700 18px/1 "Bricolage Grotesque",sans-serif;margin-bottom:22px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .35s}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:#fff}
+h1{font-size:44px;line-height:1.02;margin-bottom:16px}
+h2{font-size:30px;line-height:1.1;margin-bottom:20px}
+.card{background:#fff;border-radius:28px;padding:24px}
+.lead{font-size:18px;line-height:1.45;color:#fff;font-weight:500;margin-bottom:22px}
+.note{font-size:14px;line-height:1.45;opacity:.7;margin-top:14px}
+.btn{display:block;width:100%;border:0;border-radius:20px;padding:18px;font:700 18px/1 "DM Sans",sans-serif;background:var(--ink);color:#fff;cursor:pointer;margin-top:18px}
+.btn:disabled{opacity:.35}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;padding:18px 20px;margin-bottom:12px;background:#fff;font:600 18px/1.3 "DM Sans",sans-serif;color:var(--ink);cursor:pointer;transition:transform .12s}
+.opt:active{transform:scale(.98)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #E7E1F5}
+.opt.sel b{background:var(--ink);border-color:var(--ink)}
+.q{font-size:24px;line-height:1.25;font-weight:700;color:#fff;margin-bottom:22px;letter-spacing:-.01em}
+.back{background:none;border:0;color:#fff;font:600 15px "DM Sans";opacity:.8;cursor:pointer;margin-top:8px;padding:8px 0}
+.pil{margin-bottom:16px}
+.pil .h{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:8px}
+.pil .h span{font-weight:600;opacity:.65}
+.meter{height:12px;border-radius:6px;background:#F1EDFA;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+.tip{font-size:15px;line-height:1.45;margin-top:8px;opacity:.85}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=tel]{width:100%;border:2px solid #E7E1F5;border-radius:16px;padding:15px 16px;font:500 17px "DM Sans";color:var(--ink);outline:none}
+input:focus{border-color:var(--lav)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin-top:16px;font-weight:500}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--ink);margin-top:1px}
+.err{color:#C2412D;font-size:14px;font-weight:600;margin-top:8px;min-height:1px}
+.src{font-size:12px;line-height:1.45;opacity:.6;margin-top:16px}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mas{display:block;margin:6px auto 0;width:150px;height:150px}
+</style>
+</head>
+<body>
+<div class="d" style="width:520px;height:520px;left:-240px;top:-160px"></div>
+<div class="d" style="width:380px;height:380px;right:-160px;bottom:-80px"></div>
+<div class="wrap">
+  <div class="top"><span>ayokelas1</span><span id="count"></span></div>
+  <div class="bar" id="barwrap" style="visibility:hidden"><i id="bar"></i></div>
+
+  <!-- intro -->
+  <section class="screen on" id="s-intro">
+    <h1>si kecil udah siap masuk SD belum ya?</h1>
+    <p class="lead">10 pertanyaan, 2 menit, gratis. Jawab sesuai yg Bunda lihat sehari-hari di rumah.</p>
+    <div class="card">
+      <b>Sebelum mulai:</b>
+      <p class="note" style="opacity:.85;margin-top:8px">Ini panduan di rumah, bukan tes masuk SD dan bukan penilaian psikologis. Gak ada jawaban benar atau salah, dan hasilnya bukan nilai buat si kecil.</p>
+      <button class="btn" id="start">Mulai quiz</button>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section class="screen" id="s-q">
+    <p class="q" id="qtext"></p>
+    <div id="opts"></div>
+    <button class="back" id="back">← sebelumnya</button>
+  </section>
+
+  <!-- result -->
+  <section class="screen" id="s-res">
+    <h2 id="rtitle">ini gambaran si kecil sekarang</h2>
+    <div class="card" id="rcard"></div>
+    <div class="card" style="margin-top:14px">
+      <b>Mau dikabarin pas program 40 hari Ayo Kelas 1 rilis?</b>
+      <p class="note" style="opacity:.85;margin-top:6px">Isinya kegiatan 10-15 menit sehari buat latihan di rumah, sesuai hasil quiz ini. Daftar waitlist gratis.</p>
+      <label for="nama">Nama Bunda</label>
+      <input type="text" id="nama" autocomplete="given-name" placeholder="mis. Rina">
+      <label for="wa">Nomor WhatsApp</label>
+      <input type="tel" id="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+      <label class="chk"><input type="checkbox" id="ok"> <span>Aku setuju dihubungi Ayo Kelas 1 lewat WhatsApp soal program ini. Nomorku gak dibagikan ke pihak lain dan bisa berhenti kapan aja.</span></label>
+      <p class="err" id="err"></p>
+      <button class="btn" id="join">Masuk waitlist</button>
+    </div>
+    <p class="src" id="srcs"></p>
+  </section>
+
+  <!-- thanks -->
+  <section class="screen" id="s-done">
+    <h1>makasih Bunda! 💜</h1>
+    <p class="lead">Bunda udah masuk waitlist. Nanti kami kabarin lewat WhatsApp pas programnya siap.</p>
+    <div class="card"><b>Sambil nunggu:</b><p class="note" style="opacity:.85;margin-top:6px">Follow @ayokelas1 buat ide latihan harian yg santai. Kirim quiz ini juga ke Ayah atau teman yg anaknya mau masuk SD.</p>
+      <button class="btn" id="share">Kirim quiz ke teman</button>
+      <a class="btn" style="text-align:center;text-decoration:none;background:var(--lav)" href="https://instagram.com/ayokelas1" id="ig">Buka @ayokelas1</a>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============ SETTING ============ */
+// Ganti dengan URL Web App dari Google Apps Script (lihat PANDUAN).
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbygE20gf7DInD5Nskj6gE32NxmnxzwEM6lLM1g3dAFjuSdvmJumb_egbcpYwjM3nHlI/exec";
+
+// Pertanyaan. pilar: fokus | mandiri | baca | hitung. Pertanyaan tanpa pilar tidak dinilai.
+const QUESTIONS = [
+  {id:"usia", text:"Si kecil sekarang umur berapa?", opts:["4 tahun","5 tahun","6 tahun","7 tahun ke atas"]},
+  {id:"q1", pilar:"fokus",   text:"Bisa main atau ngerjain satu kegiatan (puzzle, mewarnai) sampai sekitar 10 menit tanpa pindah-pindah?"},
+  {id:"q2", pilar:"fokus",   text:"Kalau harus nunggu giliran (antre, main bareng), dia bisa sabar?"},
+  {id:"q3", pilar:"fokus",   text:"Bisa ikutin instruksi 2 langkah, misal “taruh tas, terus cuci tangan”?"},
+  {id:"q4", pilar:"mandiri", text:"Bisa bilang kalau mau pipis dan ke toilet sendiri?"},
+  {id:"q5", pilar:"mandiri", text:"Bisa buka kotak bekal dan botol minumnya sendiri?"},
+  {id:"q6", pilar:"mandiri", text:"Mau pamit dan ditinggal di tempat baru tanpa nangis lama?"},
+  {id:"q7", pilar:"baca",    text:"Suka dibacain buku dan bisa cerita ulang isinya pakai kata-katanya sendiri?"},
+  {id:"q8", pilar:"baca",    text:"Bisa pegang pensil atau krayon buat coret garis, lingkaran, atau nulis namanya (walau belum rapi)?"},
+  {id:"q9", pilar:"hitung",  text:"Bisa ngitung benda sampai 10 sambil nunjuk satu-satu?"},
+  {id:"q10",pilar:"hitung",  text:"Ngerti mana yg “lebih banyak” dan “lebih sedikit” kalau lihat dua kumpulan benda?"},
+];
+const SCALE = [["Iya, sering",2],["Kadang-kadang",1],["Belum",0]];
+const PILAR = {
+  fokus:  {nama:"Fokus & sabar", warna:"#5E9BE0", tip:{0:"Mulai dari main 5 menit bareng tanpa HP, lalu tambah pelan-pelan.",1:"Coba main yg ada gilirannya, kayak ular tangga.",2:"Udah oke. Pertahankan lewat main bareng tiap hari."}},
+  mandiri:{nama:"Mandiri", warna:"#7CC08F", tip:{0:"Latih satu hal dulu: buka bekal sendiri pas makan di rumah.",1:"Kasih kesempatan dia coba dulu sebelum dibantu.",2:"Udah oke. Kasih tugas kecil di rumah biar makin pede."}},
+  baca:   {nama:"Siap baca & tulis", warna:"#F29BC4", tip:{0:"Bacain 1 buku sebelum tidur, gak perlu dites.",1:"Ajak cerita ulang isi buku pakai kata-katanya sendiri.",2:"Udah oke. Ajak nulis namanya di gambar buatannya."}},
+  hitung: {nama:"Siap berhitung", warna:"#FBB92E", tip:{0:"Hitung barang sehari-hari bareng: sendok, tangga, mainan.",1:"Main ular tangga, bagus buat ngitung dan urutan angka.",2:"Udah oke. Coba main “mana yg lebih banyak” pakai camilan."}},
+};
+const BGS = ["#A88CF2","#5E9BE0","#7CC08F","#F29BC4","#FBB92E","#F47F5A"];
+const SOURCES = "Sumber: kerangka enam kemampuan fondasi Kemendikbudristek (Merdeka Belajar Episode 24); Permendikdasmen No. 3/2025 tentang SPMB; meta-analisis regulasi diri usia 36-96 bulan (Educational Psychology Review, 2023). Kesiapan sekolah juga bergantung pada keluarga dan sekolah, bukan cuma anak.";
+
+/* ============ TRACKING ============ */
+const params = new URLSearchParams(location.search);
+const SRC = params.get("src") || params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "langsung");
+const SID = (() => { try { let s = sessionStorage.getItem("ak1sid"); if (!s) { s = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem("ak1sid", s); } return s; } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); } })();
+let seq = 0;
+function log(event, data = {}) {
+  const body = JSON.stringify({ sid: SID, seq: ++seq, event, src: SRC, ts: new Date().toISOString(), ua: navigator.userAgent.slice(0, 120), ...data });
+  if (!ENDPOINT.startsWith("http")) { console.log("[log]", body); return; }
+  try {
+    if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" })); return; }
+  } catch (e) {}
+  fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body, keepalive: true }).catch(() => {});
+}
+let left = false;
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !left && cur !== "done") { left = true; log("keluar", { di: cur }); } if (document.visibilityState === "visible") left = false; });
+
+/* ============ FLOW ============ */
+const $ = id => document.getElementById(id);
+let i = 0, cur = "intro"; const ans = {};
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("on")); $("s-" + id).classList.add("on"); window.scrollTo(0, 0); }
+function setBg(c) { document.documentElement.style.setProperty("--bg", c); }
+function renderQ() {
+  const q = QUESTIONS[i]; cur = q.id;
+  setBg(BGS[i % BGS.length]);
+  $("barwrap").style.visibility = "visible"; $("bar").style.width = (i / QUESTIONS.length * 100) + "%";
+  $("count").textContent = QUESTIONS[i].pilar ? (QUESTIONS.slice(0, i + 1).filter(x => x.pilar).length + "/" + QUESTIONS.filter(x => x.pilar).length) : "";
+  $("qtext").textContent = q.text;
+  const opts = q.opts ? q.opts.map((t, k) => [t, k]) : SCALE;
+  $("opts").innerHTML = "";
+  opts.forEach(([t, v]) => {
+    const b = document.createElement("button"); b.className = "opt" + (ans[q.id] && ans[q.id].label === t ? " sel" : "");
+    b.innerHTML = "<b></b><span></span>"; b.querySelector("span").textContent = t;
+    b.onclick = () => pick(q, t, v, b); $("opts").appendChild(b);
+  });
+  $("back").style.visibility = i ? "visible" : "hidden";
+  log("lihat_pertanyaan", { q: q.id, no: i + 1 });
+}
+let busy = false;
+function pick(q, label, value, el) {
+  if (busy) return; busy = true;
+  document.querySelectorAll(".opt").forEach(o => o.classList.remove("sel")); el.classList.add("sel");
+  const changed = ans[q.id] && ans[q.id].label !== label;
+  ans[q.id] = { label, value };
+  log("jawab", { q: q.id, no: i + 1, pilar: q.pilar || "", jawaban: label, nilai: q.pilar ? value : "", ubah: changed ? 1 : 0 });
+  setTimeout(() => { busy = false; i++; if (i < QUESTIONS.length) renderQ(); else result(); }, 260);
+}
+$("start").onclick = () => { log("mulai"); renderQ(); show("q"); };
+$("back").onclick = () => { if (i > 0) { i--; log("kembali", { ke: QUESTIONS[i].id }); renderQ(); } };
+
+let scoreOut = {};
+function result() {
+  cur = "hasil"; setBg("#A88CF2");
+  $("bar").style.width = "100%"; $("count").textContent = "selesai";
+  const tot = {}, max = {};
+  QUESTIONS.forEach(q => { if (!q.pilar) return; tot[q.pilar] = (tot[q.pilar] || 0) + (ans[q.id] ? ans[q.id].value : 0); max[q.pilar] = (max[q.pilar] || 0) + 2; });
+  let html = "";
+  Object.keys(PILAR).forEach(k => {
+    const pct = tot[k] / max[k]; const lvl = pct >= .75 ? 2 : pct >= .4 ? 1 : 0;
+    const lab = ["Bisa dilatih dulu", "Sedang tumbuh", "Sudah kuat"][lvl];
+    scoreOut[k] = lab;
+    html += `<div class="pil"><div class="h">${PILAR[k].nama}<span>${lab}</span></div><div class="meter"><i style="width:${Math.max(8, pct * 100)}%;background:${PILAR[k].warna}"></i></div><p class="tip">${PILAR[k].tip[lvl]}</p></div>`;
+  });
+  html += `<p class="note">Ingat Bun, siap sekolah itu proses, bukan hasil. Dan masuk SD sekarang gak boleh ada tes calistung.</p>`;
+  $("rcard").innerHTML = html; $("srcs").textContent = SOURCES;
+  show("res");
+  log("selesai", { usia: ans.usia ? ans.usia.label : "", fokus: scoreOut.fokus, mandiri: scoreOut.mandiri, baca: scoreOut.baca, hitung: scoreOut.hitung });
+}
+$("nama").onfocus = () => log("isi_form", { field: "nama" });
+$("join").onclick = () => {
+  const nama = $("nama").value.trim(); let wa = $("wa").value.replace(/[^\d+]/g, "");
+  if (wa.startsWith("+62")) wa = "0" + wa.slice(3); else if (wa.startsWith("62")) wa = "0" + wa.slice(2);
+  if (!nama) return $("err").textContent = "Isi nama dulu ya Bun.";
+  if (!/^08\d{8,11}$/.test(wa)) return $("err").textContent = "Nomor WA-nya belum pas, contoh: 081234567890.";
+  if (!$("ok").checked) return $("err").textContent = "Centang persetujuannya dulu ya Bun.";
+  $("err").textContent = ""; $("join").disabled = true;
+  log("waitlist", { nama, wa, usia: ans.usia ? ans.usia.label : "", ...scoreOut });
+  cur = "done"; setBg("#7CC08F"); show("done");
+};
+$("share").onclick = () => {
+  log("klik_share");
+  const url = location.origin + location.pathname + "?src=share";
+  const text = "Iseng isi quiz kesiapan masuk SD ini, 2 menit doang: " + url;
+  if (navigator.share) navigator.share({ title: "Quiz Kesiapan Masuk SD", text: "Iseng isi quiz kesiapan masuk SD ini, 2 menit doang:", url }).catch(() => {});
+  else location.href = "https://wa.me/?text=" + encodeURIComponent(text);
+};
+$("ig").onclick = () => log("klik_ig");
+log("buka");
+</script>
+</body>
+</html>
